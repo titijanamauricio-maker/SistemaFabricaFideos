@@ -2,6 +2,18 @@
 $titulo_pagina = "Dashboard";
 require_once '../../includes/header.php';
 
+// Inicializar variables con valores por defecto
+$total_productos = 0;
+$stock_productos = 0;
+$valor_productos = 0;
+$total_materias = 0;
+$stock_materias = 0;
+$movimientos_hoy = 0;
+$productos_bajo_stock = [];
+$materias_bajo_stock = [];
+$movimientos_recientes = [];
+$error_bd = null;
+
 // Obtener estadísticas
 try {
     // Productos
@@ -49,6 +61,12 @@ try {
 }
 ?>
 
+<?php if ($error_bd): ?>
+<div class="alert alert-danger">
+    <?php echo $error_bd; ?>
+</div>
+<?php endif; ?>
+
 <div class="dashboard-grid">
     <!-- Estadísticas principales -->
     <div class="stats-row">
@@ -73,14 +91,12 @@ try {
         </div>
         
         <div class="stat-card">
-            <div class="stat-card">
-                <div class="stat-icon warning">
-                    <i class="fas fa-exchange-alt"></i>
-                </div>
-                <div class="stat-info">
-                    <h3><?php echo $movimientos_hoy; ?></h3>
-                    <p>Movimientos Hoy</p>
-                </div>
+            <div class="stat-icon warning">
+                <i class="fas fa-exchange-alt"></i>
+            </div>
+            <div class="stat-info">
+                <h3><?php echo $movimientos_hoy; ?></h3>
+                <p>Movimientos Hoy</p>
             </div>
         </div>
         
@@ -106,7 +122,7 @@ try {
                 <?php if (count($productos_bajo_stock) > 0): ?>
                     <?php foreach ($productos_bajo_stock as $producto): ?>
                     <div class="alert-item">
-                        <span class="product-name"><?php echo $producto['nombre']; ?></span>
+                        <span class="product-name"><?php echo htmlspecialchars($producto['nombre']); ?></span>
                         <span class="stock-info">
                             <strong class="stock-low"><?php echo $producto['stock']; ?></strong>
                             / <?php echo $producto['stock_minimo']; ?>
@@ -128,10 +144,10 @@ try {
                 <?php if (count($materias_bajo_stock) > 0): ?>
                     <?php foreach ($materias_bajo_stock as $materia): ?>
                     <div class="alert-item">
-                        <span class="product-name"><?php echo $materia['nombre']; ?></span>
+                        <span class="product-name"><?php echo htmlspecialchars($materia['nombre']); ?></span>
                         <span class="stock-info">
                             <strong class="stock-low"><?php echo $materia['stock']; ?></strong>
-                            <?php echo $materia['unidad_medida']; ?> / <?php echo $materia['stock_minimo']; ?>
+                            <?php echo htmlspecialchars($materia['unidad_medida']); ?> / <?php echo $materia['stock_minimo']; ?>
                         </span>
                     </div>
                     <?php endforeach; ?>
@@ -159,14 +175,14 @@ try {
                             </div>
                             <div class="activity-info">
                                 <p>
-                                    <strong><?php echo $movimiento['usuario_nombre']; ?></strong>
+                                    <strong><?php echo htmlspecialchars($movimiento['usuario_nombre']); ?></strong>
                                     <?php echo $movimiento['tipo'] == 'entrada' ? 'agregó' : 'retiró'; ?>
                                     <strong><?php echo $movimiento['cantidad']; ?></strong>
                                     <?php 
                                     if ($movimiento['producto_id']) {
-                                        echo 'unidades de ' . $movimiento['producto_nombre'];
+                                        echo 'unidades de ' . htmlspecialchars($movimiento['producto_nombre']);
                                     } else {
-                                        echo $movimiento['materia_nombre'];
+                                        echo htmlspecialchars($movimiento['materia_nombre']);
                                     }
                                     ?>
                                 </p>

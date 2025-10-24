@@ -63,12 +63,12 @@ $materias_primas = $stmt->fetchAll();
                                 <span class="badge badge-outline"><?php echo $materia['unidad_medida']; ?></span>
                             </td>
                             <td>
-                                <span class="stock-indicator <?php echo $materia['stock'] <= $materia['stock_minimo'] ? 'low' : 'normal'; ?>">
-                                    <?php echo $materia['stock']; ?>
+                                <span class="stock-indicator <?php echo $materia['stock_actual'] <= $materia['stock_minimo'] ? 'low' : 'normal'; ?>">
+                                    <?php echo $materia['stock_actual']; ?>
                                 </span>
                             </td>
                             <td><?php echo $materia['stock_minimo']; ?></td>
-                            <td class="text-right"><?php echo formato_moneda($materia['precio']); ?></td>
+                            <td class="text-right"><?php echo formato_moneda($materia['precio_unitario']); ?></td>
                             <td><?php echo $materia['proveedor_nombre'] ?: 'No asignado'; ?></td>
                             <td>
                                 <div class="action-buttons">

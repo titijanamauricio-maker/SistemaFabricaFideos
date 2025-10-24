@@ -36,7 +36,7 @@ $productos = $stmt->fetchAll();
                             <th>Código</th>
                             <th>Nombre</th>
                             <th>Descripción</th>
-                            <th>Precio</th>
+                            <th>Precio Venta</th>
                             <th>Stock</th>
                             <th>Stock Mínimo</th>
                             <th>Acciones</th>
@@ -55,10 +55,10 @@ $productos = $stmt->fetchAll();
                                 </div>
                             </td>
                             <td><?php echo $producto['descripcion'] ?: 'Sin descripción'; ?></td>
-                            <td class="text-right"><?php echo formato_moneda($producto['precio']); ?></td>
+                            <td class="text-right"><?php echo formato_moneda($producto['precio_venta']); ?></td>
                             <td>
-                                <span class="stock-indicator <?php echo $producto['stock'] <= $producto['stock_minimo'] ? 'low' : 'normal'; ?>">
-                                    <?php echo $producto['stock']; ?>
+                                <span class="stock-indicator <?php echo $producto['stock_actual'] <= $producto['stock_minimo'] ? 'low' : 'normal'; ?>">
+                                    <?php echo $producto['stock_actual']; ?>
                                 </span>
                             </td>
                             <td><?php echo $producto['stock_minimo']; ?></td>
